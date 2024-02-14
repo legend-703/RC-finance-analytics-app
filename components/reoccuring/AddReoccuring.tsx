@@ -5,15 +5,14 @@ import {
   SheetHeader,
   SheetDescription,
   SheetTitle,
-} from "@components/ui/sheet"
-import {
-  Button
-} from "@components/ui/button"
-import {
-  PlusIcon
-} from "@components/ui/icons"
+} from "@components/ui/sheet";
+import { Button } from "@components/ui/button";
+import { PlusIcon } from "@components/ui/icons";
+import type { User } from "@lib/definitions";
 
-export function ReoccuringSheet() {
+import { CreateReoccuringForm } from "@components/reoccuring/CreateReoccuringForm";
+
+export function ReoccuringSheet({ user }: { user: User}) {
   return (
     <>
       <Sheet>
@@ -33,10 +32,10 @@ export function ReoccuringSheet() {
             <SheetDescription>
               Add a new reoccuring transaction to your account
             </SheetDescription>
-            {/* <CreateReoccuringForm /> */}
+            <CreateReoccuringForm user={user}/>
           </SheetHeader>
         </SheetContent>
       </Sheet>
     </>
-  )
+  );
 }
